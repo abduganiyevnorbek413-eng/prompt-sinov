@@ -176,6 +176,23 @@ with st.sidebar:
     takror = st.selectbox("Har bir shart necha marta takrorlansin", [1, 3], index=0)
     pauza = st.slider("So'rovlar orasidagi pauza (s)", 0.0, 10.0, 4.0, 0.5,
                       help="Bepul API limitiga tushmaslik uchun")
+    st.divider()
+    if st.button("📋 Mavjud modellarni ko'rsatish", width="stretch"):
+        if not kalit:
+            st.error("API kaliti kiritilmagan.")
+        else:
+            try:
+                nomlar = []
+                for m in genai.Client(api_key=kalit).models.list():
+                    amallar = getattr(m, "supported_actions", None) or []
+                    if not amallar or "generateContent" in amallar:
+                        nomlar.append(m.name.replace("models/", ""))
+                st.session_state.model_royxati = sorted(nomlar)
+            except Exception as e:
+                st.error(f"Ro'yxatni olib bo'lmadi: {str(e)[:150]}")
+    if st.session_state.get("model_royxati"):
+        st.caption("Shu kalit bilan ishlaydigan modellar (nomini nusxalab, yuqoriga yozing):")
+        st.code("\n".join(st.session_state.model_royxati), language=None)
 
 if "natijalar" not in st.session_state:
     st.session_state.natijalar = []
