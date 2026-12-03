@@ -169,8 +169,8 @@ kalit = api_kalitini_olish()
 
 with st.sidebar:
     st.header("Tajriba sozlamalari")
-    model1 = st.text_input("1-model", "gemini-3.5-flash")
-    model2 = st.text_input("2-model", "gemma-3-27b-it")
+    model1 = st.text_input("1-model", "gemini-3.5-flash-lite")
+    model2 = st.text_input("2-model", "gemini-3.1-flash-lite")
     harorat = st.slider("Temperature", 0.0, 1.0, 0.0, 0.1)
     max_token = st.number_input("Maks. javob tokenlari", 16, 1024, 256, 16)
     takror = st.selectbox("Har bir shart necha marta takrorlansin", [1, 3], index=0)
