@@ -183,7 +183,8 @@ with st.sidebar:
         else:
             try:
                 nomlar = []
-                for m in genai.Client(api_key=kalit).models.list():
+                royxat_client = genai.Client(api_key=kalit)  # client o'chib qolmasligi uchun o'zgaruvchida saqlanadi
+                for m in list(royxat_client.models.list()):
                     amallar = getattr(m, "supported_actions", None) or []
                     if not amallar or "generateContent" in amallar:
                         nomlar.append(m.name.replace("models/", ""))
